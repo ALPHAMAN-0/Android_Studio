@@ -1,33 +1,44 @@
-# Android_Studio documentation
+# Unlimitade Storage: documentation
 
-This folder documents the `Unlimitade Storage` app in this repository. The repository holds one
-Android app (a Capacitor shell around a React web app). It is not a collection of exercises.
+Unlimitade Storage is an Android file storage app (Capacitor 7 around a React 19 web app). It stores
+files as messages in the user's own private Telegram channel and keeps the file index on the device.
+The app's code is in the `Unlimitade Storage/` folder.
 
-Status of the documentation: written on 2026-12-05 by reading the source. Some statements are
-marked `(inferred)`.
+## The five pillars
 
-## What is in this folder
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context, containers, components, code | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement, design, code, test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-| Folder or file | Holds |
-|----------------|-------|
-| [architecture/README.md](architecture/README.md) | arc42 architecture documentation, 12 sections, one file per section |
-| [adr/README.md](adr/README.md) | Architecture Decision Records (ADRs) and the ADR template |
-| [requirements/traceability-matrix.md](requirements/traceability-matrix.md) | Requirements traceability matrix (RTM): requirements, design, code, tests and status |
+## Where to start
 
-## Docs as code
+| You are... | Read |
+|------------|------|
+| New to the project | [arc42 §1 Introduction](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) |
+| Running or building it | [arc42 §7 Deployment view](02-arc42/07-deployment-view.md) |
+| Concerned about security | [arc42 §11 Risks and technical debt](02-arc42/11-risks-and-technical-debt.md) |
 
-These rules apply to every change in this repository.
+## Other documentation
 
-- The docs live in the repository next to the code. They are Markdown files, and diagrams use Mermaid.
-- Change the docs in the same pull request as the code they describe.
-- Each new architectural decision gets a new ADR in `docs/adr/`. Never rewrite an accepted ADR.
-  To change a decision, write a new ADR that supersedes the old one and update the old status.
-- Each new requirement gets a row in `docs/requirements/traceability-matrix.md`.
-- Repository paths in backticks must exist. Check them before you merge.
-- Do not put secrets, tokens, keys or personal data in the docs. Name environment variables only.
+Not applicable: this folder holds only the five pillars. The repository's other notes are outside
+this folder (see below).
 
 ## Related files outside this folder
 
-The repository root also has `README.md`, `ARCHITECTURE.md`, `CLAUDE.md` and short notes
-(`Pages.md`, `Hooks.md` and others). These files predate this folder. They are not the source of truth
-for the architecture. The arc42 files in `docs/architecture/` are.
+- `README.md` (repository root): a short architecture diagram.
+- `ARCHITECTURE.md`, `CLAUDE.md`, `Instruction.md` and the short notes at the root (`Pages.md`,
+  `Services.md`, `Hooks.md` and others): notes that predate this folder. The folders they name
+  (`AppShell`, `Services`) are not the real folders. The arc42 and C4 pages are the source of truth
+  (see [arc42 §11](02-arc42/11-risks-and-technical-debt.md), R-16).
+
+## Status
+
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `8a49e5d` | Whole repository, all five pillars. Migrated from the 2026-12-05 layout. Source read as of this commit |
